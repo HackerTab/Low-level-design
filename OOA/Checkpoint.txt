@@ -1,0 +1,58 @@
+Requirement Analysis:
+
+Main actors :
+Member: Search catalog, borrow and retyurn books, reserve titles and view loan history and fines.
+Librarian: Add/update/retire book copies, register and suspend members, process checkouts and returns and collect fines
+System/Scheduuler: sends overdue reminders, expires holds, recalculates accrued fines
+
+Key use cases:
+catalog & discovery: search book (by title, author, ISBN and tag), view book availability
+Circulation: Issue book, return book, renew loan, reserve book
+Administration: register member, add copy,  retire/damaged book, collect fines, generate utilization report
+
+
+
+
+
+System Architecture Design:
+
+major system components:
+UI Layer: Member portal and librarian desk interface for searching, borrowing, returning, and admin actions.
+Business Logic Layer: LibraryService (or CatalogService and CirculationService) to validate rules, manage loans, and calculate fines.
+Data Access Layer: Repositories that read and write books, members, and loans in the database.
+Database: Persistent storage for catalog items, member accounts, and active or past loan records.
+
+High-Level Architecture Diagram:
+(in the added picture)
+
+
+
+Object Oriented Anaylsis (OOA):
+1. Book
+Represents a book in the library.
+- Attributes: bookID, title, author, ISBN, status
+- Methods: addBook(), updateBook(), checkAvailability(), borrowBook(), returnBook()
+2. Member
+Represents a person registered in the library.
+- Attributes: memberID, name, email, phone
+- Methods: register(), searchBook(), viewHistory()
+3. Librarian
+Responsible for managing books and borrowing operations.
+- Attributes: librarianID, name, email
+- Methods: addBook(), issueBook(), returnBook(), registerMember()
+4. Loan
+Represents a book borrowing transaction.
+- Attributes: loanID, borrowDate, dueDate, returnDate
+- Methods: createLoan(), closeLoan(), checkOverdue()
+5. Administrator
+Responsible for managing the system.
+- Attributes: adminID, name, email
+- Methods: manageUsers(), generateReports()
+
+
+
+
+Data, Functional, and Behavioral Modeling
+Data Model (Structure): Stores entities and relationships—Books (id, title, status), Members (id, name, balance), and Loans (id, book_id, member_id, due_date, returned_at), with one active loan per book.
+Functional Model (Operations): Defines inputs, rules, and outputs—searchBook(query) returns matching titles; issueBook(memberId, bookId) checks eligibility and creates a loan; returnBook(bookId) closes the loan and computes overdue fines.
+Behavioral Model (Lifecycle & Events): Tracks state changes over time—Book moves Available -> Issued -> Available on checkout/return, while scheduled checks flag overdue loans and update member balances.
