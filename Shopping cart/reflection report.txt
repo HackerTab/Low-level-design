@@ -1,0 +1,7 @@
+When we refactored the shopping cart from a procedural script to the module pattern we exposed how fragile global state becomes even in small prjects/programs.
+The main challenge when refatoring was deciding which reponsabilities belong inside the closure vs which belong to the public API. 
+In the procedural version viewCart mixed calculation and prining and nothing prevented anther script from reassiging cart = null or pushing badly formed objects into the array so moving items behind an immediately invoked function expression needed rewriting lookups and totals into internal heplers while we kept the method names intuititve.
+
+using a design pattern improved maintnability and encapsulation immediately, so the global scope pollution disappeared because caller can only interact wi the cart now using addItem, removeItem, clearCart, viewCart and getToal, so even when e add features later on it'll be safer.
+
+I think that we should choose a design pattern over procedural code whenever state must be protected, multiple parts of an app share the same resource (or resources), or requirements will probably expand.
